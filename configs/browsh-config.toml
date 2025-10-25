@@ -1,0 +1,25 @@
+# Browsh Configuration for Playwright Integration
+# This config tells Browsh to connect to an existing Firefox instance
+# launched by Playwright with Marionette protocol enabled
+
+[firefox]
+# Don't launch Firefox (Playwright already did)
+path = ""
+
+# Connect to existing Firefox instance
+use-existing = true
+
+# Don't show GUI (we're using Xvfb)
+with-gui = false
+
+# Use default Marionette port
+# (Browsh will connect to localhost:2828)
+
+[http-server]
+# Enable HTTP server mode
+bind = "0.0.0.0"
+port = 4333
+
+[browsh]
+# Startup URL (can be overridden)
+startup-url = "about:blank"

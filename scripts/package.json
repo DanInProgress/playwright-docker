@@ -1,0 +1,13 @@
+{
+  "name": "playwright-browsh-tests",
+  "version": "1.0.0",
+  "description": "Test scripts for browsh-playwright Docker image",
+  "main": "playwright-test.js",
+  "scripts": {
+    "test": "node playwright-test.js"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.42.1",
+    "playwright": "^1.42.1"
+  }
+}

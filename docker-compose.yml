@@ -1,0 +1,44 @@
+services:
+  browsh-playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: browsh-playwright:latest
+    container_name: browsh-playwright
+
+    # Ports
+    ports:
+      - "3000:3000"  # Playwright Juggler WebSocket (external connections)
+      - "3334:3334"  # Browsh WebSocket
+      - "4333:4333"  # Browsh HTTP API
+
+    # Shared memory for Chromium (if needed later)
+    shm_size: '2gb'
+
+    # Environment variables
+    environment:
+      - DISPLAY=:99
+      - NODE_ENV=production
+
+    # Volumes for logs and persistence
+    volumes:
+      - ./logs:/app/logs
+      - browsh-data:/home/appuser/.config/browsh
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Init process to handle signals properly
+    init: true
+
+    # Healthcheck
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4333/?url=about:blank"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  browsh-data:
+    driver: local
